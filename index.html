@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía de Cumplimiento PLD/FT en México</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A2239;
+        }
+        .flow-step::before {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 3rem;
+            background-color: #0090C1;
+        }
+        .flow-step:last-child::before {
+            display: none;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12 text-white">
+            <h1 class="text-4xl md:text-5xl font-black uppercase tracking-wide text-[#14A098]">Cumplimiento PLD/FT en México</h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">Una guía visual interactiva del flujo, umbrales y sanciones para los sectores Inmobiliario y de Servicios Profesionales según la LFPIORPI (reformas 2025).</p>
+        </header>
+
+        <main>
+
+            <section id="actividades" class="mb-16">
+                <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-[#0A2239]">1. ¿Quiénes están obligados a cumplir?</h2>
+                    <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">La ley identifica ciertas "Actividades Vulnerables" que por su naturaleza son susceptibles al lavado de dinero. Si realizas alguna de estas de forma habitual o profesional, debes seguir el proceso de cumplimiento.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-[#0090C1]">
+                            <div class="text-4xl mb-3">🏢</div>
+                            <h3 class="font-bold text-lg">Comercialización de Inmuebles</h3>
+                            <p class="text-sm text-gray-600">Compraventa o intermediación de bienes raíces.</p>
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-[#0090C1]">
+                            <div class="text-4xl mb-3">🏗️</div>
+                            <h3 class="font-bold text-lg">Desarrollos Inmobiliarios</h3>
+                            <p class="text-sm text-gray-600">Recepción de recursos para construir y vender/rentar.</p>
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-[#0090C1]">
+                            <div class="text-4xl mb-3">✍️</div>
+                            <h3 class="font-bold text-lg">Servicios Profesionales</h3>
+                            <p class="text-sm text-gray-600">Asistencia en compraventa, administración de activos, etc.</p>
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-[#0090C1]">
+                            <div class="text-4xl mb-3">🔒</div>
+                            <h3 class="font-bold text-lg">Operaciones con Fideicomisos</h3>
+                            <p class="text-sm text-gray-600">Constitución o modificación de fideicomisos específicos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="umbrales" class="mb-16">
+                <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-[#0A2239]">2. Umbrales Clave: ¿Cuándo actuar?</h2>
+                    <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">Las obligaciones se activan al alcanzar ciertos montos (umbrales), medidos en Unidades de Medida y Actualización (UMA). Valor UMA 2025: $113.14 MXN.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-gray-100 p-6 rounded-lg">
+                            <h3 class="text-2xl font-bold text-[#14A098] mb-4 text-center">Umbral de Identificación</h3>
+                            <p class="text-center text-sm text-gray-600 mb-6">Monto a partir del cual estás obligado a crear un expediente completo de tu cliente y del beneficiario controlador.</p>
+                            <div class="space-y-4">
+                                <div class="text-center p-4 bg-white rounded-lg shadow-sm">
+                                    <p class="font-semibold text-gray-700">Comercialización de Inmuebles</p>
+                                    <p class="text-3xl font-extrabold text-[#0090C1]">Siempre</p>
+                                    <p class="text-xs text-gray-500">Sin importar el monto de la operación.</p>
+                                </div>
+                                <div class="text-center p-4 bg-white rounded-lg shadow-sm">
+                                    <p class="font-semibold text-gray-700">Renta de Inmuebles</p>
+                                    <p class="text-3xl font-extrabold text-[#0090C1]">1,605 UMA</p>
+                                    <p class="text-lg font-semibold text-gray-600">~$181,595 MXN</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-100 p-6 rounded-lg">
+                            <h3 class="text-2xl font-bold text-[#64A23B] mb-4 text-center">Umbral de Aviso</h3>
+                            <p class="text-center text-sm text-gray-600 mb-6">Monto a partir del cual debes presentar un informe (Aviso) a la autoridad (SAT) sobre la operación realizada.</p>
+                            <div class="space-y-4">
+                                <div class="text-center p-4 bg-white rounded-lg shadow-sm">
+                                    <p class="font-semibold text-gray-700">Comercialización / Desarrollo</p>
+                                    <p class="text-3xl font-extrabold text-[#0090C1]">8,025 UMA</p>
+                                    <p class="text-lg font-semibold text-gray-600">~$907,948 MXN</p>
+                                </div>
+                                <div class="text-center p-4 bg-white rounded-lg shadow-sm">
+                                    <p class="font-semibold text-gray-700">Fideicomisos</p>
+                                    <p class="text-3xl font-extrabold text-[#0090C1]">4,000 UMA</p>
+                                    <p class="text-lg font-semibold text-gray-600">~$452,560 MXN</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="flujo" class="mb-16">
+                 <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-[#0A2239]">3. El Flujo de Cumplimiento Normativo</h2>
+                    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Sigue estos 5 pasos para cumplir con tus obligaciones y evitar sanciones. Es un proceso continuo que requiere atención al detalle en cada operación.</p>
+                    <div class="flex flex-col items-center">
+                        
+                        <div class="relative flow-step mb-12 flex items-center w-full max-w-md">
+                            <div class="bg-[#0090C1] text-white rounded-full h-12 w-12 flex items-center justify-center font-bold text-2xl z-10">1</div>
+                            <div class="flex-1 ml-6 p-4 bg-gray-50 rounded-lg shadow-md">
+                                <h4 class="font-bold">Identificación y Expediente</h4>
+                                <p class="text-sm">Reúne datos del cliente y del beneficiario controlador (quien tiene +25% de control). Integra un expediente único.</p>
+                            </div>
+                        </div>
+
+                        <div class="relative flow-step mb-12 flex items-center w-full max-w-md">
+                            <div class="bg-[#0090C1] text-white rounded-full h-12 w-12 flex items-center justify-center font-bold text-2xl z-10">2</div>
+                            <div class="flex-1 ml-6 p-4 bg-gray-50 rounded-lg shadow-md">
+                                <h4 class="font-bold">Registro ante el SAT</h4>
+                                <p class="text-sm">Date de alta en el padrón de Actividades Vulnerables del SAT antes de realizar la primera operación.</p>
+                            </div>
+                        </div>
+
+                        <div class="relative flow-step mb-12 flex items-center w-full max-w-md">
+                            <div class="bg-[#0090C1] text-white rounded-full h-12 w-12 flex items-center justify-center font-bold text-2xl z-10">3</div>
+                            <div class="flex-1 ml-6 p-4 bg-gray-50 rounded-lg shadow-md">
+                                <h4 class="font-bold">Monitoreo y Restricciones</h4>
+                                <p class="text-sm">Vigila los umbrales de aviso y cumple la prohibición de recibir efectivo en operaciones inmobiliarias mayores a 8,025 UMA.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="relative flow-step mb-12 flex items-center w-full max-w-md">
+                            <div class="bg-[#0090C1] text-white rounded-full h-12 w-12 flex items-center justify-center font-bold text-2xl z-10">4</div>
+                            <div class="flex-1 ml-6 p-4 bg-gray-50 rounded-lg shadow-md">
+                                <h4 class="font-bold">Presentación de Avisos</h4>
+                                <p class="text-sm">Si una operación supera el umbral de aviso, repórtala al SAT a más tardar el día 17 del mes siguiente.</p>
+                            </div>
+                        </div>
+
+                        <div class="relative flow-step flex items-center w-full max-w-md">
+                            <div class="bg-[#0090C1] text-white rounded-full h-12 w-12 flex items-center justify-center font-bold text-2xl z-10">5</div>
+                            <div class="flex-1 ml-6 p-4 bg-gray-50 rounded-lg shadow-md">
+                                <h4 class="font-bold">Conservación de Documentos</h4>
+                                <p class="text-sm">Guarda toda la documentación soporte y los acuses de los avisos por un periodo mínimo de 5 años.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                 </div>
+            </section>
+            
+            <section id="sanciones">
+                <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-center mb-2 text-[#0A2239]">4. Consecuencias del Incumplimiento</h2>
+                     <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">No cumplir con la ley tiene severas repercusiones económicas y penales. El costo de la omisión puede superar el valor de la operación.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                        <div class="lg:col-span-3">
+                            <h3 class="text-2xl font-bold text-[#0A2239] mb-4 text-center">Comparativa de Sanciones Administrativas</h3>
+                            <p class="text-sm text-center text-gray-500 mb-4">El gráfico muestra el rango de multas en pesos mexicanos. Las infracciones graves pueden ser sancionadas con un porcentaje del valor total de la operación, resultando en multas millonarias.</p>
+                             <div class="chart-container">
+                                <canvas id="sancionesChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 flex flex-col justify-center space-y-6">
+                            <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg shadow-md">
+                                <div class="text-4xl mb-3">⚖️</div>
+                                <h3 class="text-xl font-bold text-red-800">Sanciones Penales</h3>
+                                <p class="text-gray-700 mt-2">Proporcionar información o documentación falsa para los avisos se castiga con:</p>
+                                <p class="text-3xl font-black text-red-600 mt-2">2 a 8 años de prisión</p>
+                            </div>
+                             <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-lg shadow-md">
+                                <div class="text-4xl mb-3">🚫</div>
+                                <h3 class="text-xl font-bold text-yellow-800">Otras Sanciones</h3>
+                                <p class="text-gray-700 mt-2">En caso de reincidencia o infracciones graves, las autoridades pueden ordenar:</p>
+                                <ul class="list-disc list-inside mt-2 font-semibold">
+                                    <li>Cesación de actividades.</li>
+                                    <li>Revocación de permisos.</li>
+                                    <li>Clausura del negocio.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="text-center mt-12 py-6 border-t border-gray-700">
+            <p class="text-gray-400 text-sm">Esta es una guía visual de referencia basada en la LFPIORPI y sus reformas a 2025. La información no constituye asesoría legal. Consulte a un profesional para casos específicos.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function wrapLabel(label, maxWidth) {
+            if (label.length <= maxWidth) {
+                return label;
+            }
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxWidth) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines;
+        }
+
+        const ctx = document.getElementById('sancionesChart').getContext('2d');
+        const sancionesChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('Faltas Leves (Ej. aviso extemporáneo)', 16), 
+                    wrapLabel('Infracciones Graves (Ej. omisión de aviso)', 16)
+                ],
+                datasets: [{
+                    label: 'Multa Mínima (MXN)',
+                    data: [22628, 1131400],
+                    backgroundColor: '#14A098',
+                    borderColor: '#0F7873',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Multa Máxima (MXN)',
+                    data: [226280, 7354100],
+                    backgroundColor: '#0090C1',
+                    borderColor: '#006A91',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value, index, values) {
+                                if (value >= 1000000) {
+                                    return '$' + (value / 1000000) + 'M';
+                                }
+                                if (value >= 1000) {
+                                    return '$' + (value / 1000) + 'K';
+                                }
+                                return '$' + value;
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            },
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    },
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
